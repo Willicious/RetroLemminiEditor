@@ -1757,32 +1757,38 @@ Digger=20
             if (!LevelValidator.validationPassed)
                 return;
 
-            string enginePath = C.AppPathRetroLemmini;
-
-            if (!System.IO.File.Exists(C.AppPathRetroLemmini))
+            try
             {
-                MessageBox.Show($"Error: RetroLemmini.jar not found in editor directory.", "File not found");
-            }
-            else
-            {
-                try
+                // First, try RetroLemmini.exe
+                if (File.Exists(C.AppPathRetroLemminiEXE))
                 {
-                    // Start the RetroLemmini player.
-                    var playerStartInfo = new ProcessStartInfo
+                    Process.Start(new ProcessStartInfo
+                    {
+                        FileName = C.AppPathRetroLemminiEXE,
+                        Arguments = $"test \"{C.AppPathTempLevel}\"",
+                        UseShellExecute = true
+                    });
+                }
+                // Fall back to RetroLemmini.jar
+                else if (File.Exists(C.AppPathRetroLemminiJAR))
+                {
+                    Process.Start(new ProcessStartInfo
                     {
                         FileName = "java",
-                        Arguments = $"-jar \"{C.AppPathRetroLemmini}\" test \"{C.AppPathTempLevel}\"",
+                        Arguments = $"-jar \"{C.AppPathRetroLemminiJAR}\" test \"{C.AppPathTempLevel}\"",
                         UseShellExecute = false,
                         CreateNoWindow = true
-                    };
-
-                    Process.Start(playerStartInfo);
+                    });
                 }
-                catch (Exception Ex)
+                else
                 {
-                    Utility.LogException(Ex);
-                    MessageBox.Show($"Error: Starting RetroLemmini.jar failed or was aborted.", "Application start failed");
+                    MessageBox.Show("Error: RetroLemmini.jar not found in editor directory.", "File not found");
                 }
+            }
+            catch (Exception Ex)
+            {
+                Utility.LogException(Ex);
+                MessageBox.Show("Error: Starting RetroLemmini failed or was aborted.", "Application start failed");
             }
         }
 

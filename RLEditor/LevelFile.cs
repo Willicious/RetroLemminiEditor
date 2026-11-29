@@ -875,46 +875,5 @@ namespace RLEditor
         {
             return Enum.GetName(typeof(C.Skill), skill).ToUpperInvariant();
         }
-
-        /// <summary>
-        /// Converts an old .lvl level file to the current .rlv type.
-        /// Not currently used, but the code remains here because it may be useful for an auto-cleanse feature in the future.
-        /// <para> This calls RetroLemmini.exe written in Delphi. </para>
-        /// </summary>
-        static bool ConvertWithRetroLemmini(string filePath)
-        {
-            if (!File.Exists(C.AppPathRetroLemmini))
-                return false;
-
-            // Compare version number of the RetroLemmini.exe file
-            var versionInfo = System.Diagnostics.FileVersionInfo.GetVersionInfo(C.AppPathRetroLemmini);
-            string[] fileVersion = versionInfo.FileVersion.Split('.');
-            try
-            {
-                if (int.Parse(fileVersion[0]) < 12)
-                    return false;
-            }
-            // If that fails, the version is always wrong!
-            catch (FormatException) { return false; }
-            catch (ArgumentNullException) { return false; }
-
-            try
-            {
-                Utility.DeleteFile(C.AppPathTempLevel);
-
-                var converterStartInfo = new System.Diagnostics.ProcessStartInfo();
-                converterStartInfo.FileName = C.AppPathRetroLemmini;
-                converterStartInfo.Arguments = "convert \"" + filePath + "\" \"" + C.AppPathTempLevel + "\"";
-
-                var converterProcess = System.Diagnostics.Process.Start(converterStartInfo);
-                converterProcess.WaitForExit();
-
-                return File.Exists(C.AppPathTempLevel);
-            }
-            catch
-            {
-                return false;
-            }
-        }
     }
 }

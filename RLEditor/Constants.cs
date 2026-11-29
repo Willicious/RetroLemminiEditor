@@ -43,7 +43,8 @@ namespace RLEditor
         public static string AppPathTranslationTables => AppPathSettings + "RLEditorINITranslationTables.ini";
         public static string AppPathPlayerSettings => AppPathSettings + "retrolemmini_settings.ini";
         public static string AppPathPlayerPlayers => AppPathSettings + "players.ini";
-        public static string AppPathRetroLemmini => AppPath + "RetroLemmini.jar";
+        public static string AppPathRetroLemminiJAR => AppPath + "RetroLemmini.jar";
+        public static string AppPathRetroLemminiEXE => AppPath + "RetroLemmini.exe";
 
         public static char DirSep => System.IO.Path.DirectorySeparatorChar;
         public static string NewLine => Environment.NewLine;
